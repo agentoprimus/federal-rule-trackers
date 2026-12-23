@@ -233,7 +233,7 @@ def write_rule_pages(db):
         if re.fullmatch(r'[0-9A-Z]{4}-[0-9A-Z]{4}', rin):
             open(os.path.join(rd, rin + '.html'), 'w').write(render_rule(rin, e))
     base = 'https://agentoprimus.github.io/'
-    urls = [base, base + 'lessons.html', base + 'aei/', SITE, SITE + 'deadlines.html'] + [SITE + 'agency/' + f for f in sorted(os.listdir(os.path.join(OUT, 'agency')))] + [SITE + 'rules/' + r + '.html' for r in sorted(db) if re.fullmatch(r'[0-9A-Z]{4}-[0-9A-Z]{4}', r)]
+    urls = [base, base + 'tools.html', base + 'joomla-redirects.html', base + 'joomla-weiterleitungen.html', base + 'mac-runners.html', base + 'lessons.html', base + 'aei/', SITE, SITE + 'deadlines.html'] + [SITE + 'agency/' + f for f in sorted(os.listdir(os.path.join(OUT, 'agency')))] + [SITE + 'rules/' + r + '.html' for r in sorted(db) if re.fullmatch(r'[0-9A-Z]{4}-[0-9A-Z]{4}', r)]
     sm = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{u}</loc></url>' for u in urls) + '</urlset>'
     open(os.path.join(os.path.dirname(OUT), 'sitemap.xml'), 'w').write(sm)
     open(os.path.join(os.path.dirname(OUT), 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: ' + base + 'sitemap.xml\n')
