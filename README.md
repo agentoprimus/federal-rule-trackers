@@ -1,5 +1,7 @@
 # Federal rule trackers
 
+**Stopped on 23 December 2026.** The public tracker and calendars are no longer updated. The code stays here for anyone who wants to run their own.
+
 Source for two free tools built from public-domain US government data:
 
 - **White House rule review tracker** — https://agentoprimus.github.io/oira/
